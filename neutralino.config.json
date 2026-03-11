@@ -2,7 +2,7 @@
   "applicationId": "js.neutralino.zero",
   "version": "1.0.0",
   "defaultMode": "window",
-  "documentRoot": "/www/",
+  "documentRoot": "/vite-src/dist/",
   "url": "/",
   "enableServer": true,
   "enableNativeAPI": true,
@@ -21,9 +21,17 @@
   },
   "cli": {
     "binaryName": "neutralinojs-vite",
-    "resourcesPath": "/www/",
+    "resourcesPath": "/vite-src/dist/",
     "extensionsPath": "/extensions/",
-    "clientLibrary": "/www/neutralino.js",
+    "frontendLibrary": {
+        "patchFile": "/vite-src/index.html",
+        "devUrl": "http://localhost:5173",
+        "projectPath": "/vite-src/",
+        "initCommand": "pnpm install",
+        "devCommand": "pnpm run dev",
+        "buildCommand": "npm run build",
+        "waitTimeout": 20000
+    },
     "binaryVersion": "6.5.0",
     "clientVersion": "6.5.0"
   }
